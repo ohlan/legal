@@ -1,0 +1,50 @@
+---
+app: pista
+title: "Get Pista"
+eyebrow: "Expense tracker for Android"
+lede: "Tracks every UPI and card payment from your bank SMS, on your phone. No bank login, no ads, no loan offers."
+root: "../../"
+toc: false
+---
+<!-- Link sticker target for Instagram and other apps whose built-in browser fails to hand a
+     play.google.com link to the Play Store app. The button uses market://, which those browsers pass to
+     Play. utm_* parameters on this page's URL are forwarded as the install referrer, e.g.
+     https://ohlan.github.io/legal/pista/get/?utm_source=instagram&utm_medium=story&utm_campaign=personal -->
+<div class="pay-card" id="get">
+  <p id="get-android" hidden><a class="button" id="get-button" href="#">Open in Play Store</a></p>
+  <p class="muted pay-small" id="get-android-help" hidden>If nothing opens, tap ⋮ at the top right, choose <strong>Open in Chrome</strong>, then tap the button again. Or <a id="get-web" href="#">open the Play Store page</a>.</p>
+  <p id="get-ios" hidden><strong>Pista is Android-only for now.</strong><br><span class="muted">Send this page to a friend with an Android phone.</span></p>
+  <p id="get-desktop" hidden><a class="button" id="get-desktop-button" href="#">View on Google Play</a><br><span class="muted pay-small">Pista runs on Android phones. Install it from the Play Store on your phone.</span></p>
+</div>
+<script>
+(function () {
+  var id = "io.pennytrail.app";
+  var page = new URLSearchParams(location.search);
+  var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
+  var parts = [];
+  keys.forEach(function (k) {
+    var v = (page.get(k) || "").trim();
+    // Same shape as the tags in GROWTH_LINKS.md; anything else is dropped rather than passed on.
+    if (/^[a-z0-9_]{1,40}$/.test(v)) parts.push(k + "=" + v);
+  });
+  if (!parts.length) parts.push("utm_source=web_get");
+  var query = "id=" + id + "&referrer=" + encodeURIComponent(parts.join("&"));
+  var web = "https://play.google.com/store/apps/details?" + query;
+  var $ = function (x) { return document.getElementById(x); };
+
+  var ua = navigator.userAgent || "";
+  var isIos = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  if (isAndroid) {
+    $("get-button").href = "market://details?" + query;
+    $("get-web").href = web;
+    $("get-android").hidden = false;
+    $("get-android-help").hidden = false;
+  } else if (isIos) {
+    $("get-ios").hidden = false;
+  } else {
+    $("get-desktop-button").href = web;
+    $("get-desktop").hidden = false;
+  }
+})();
+</script>
