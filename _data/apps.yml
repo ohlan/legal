@@ -25,3 +25,16 @@ wobblepur:
   hero_from: "#14776A"
   hero_to: "#1D1330"
   sprout: "#FFD23E"
+orbit:
+  name: "Orbit"
+  store_name: "Orbit: Voice To-Do & Planner"
+  tagline: "Say what’s on your mind, and it’s sorted. It stays on your phone."
+  icon: "assets/apps/orbit.svg"
+  developer: "TranscenD"
+  contact: "manifest.singularity@gmail.com"
+  play_url: "https://play.google.com/store/apps/details?id=app.orbit.life"
+  # No terms page, so the layout leaves its links out
+  terms: false
+  hero_from: "#4338CA"
+  hero_to: "#17124A"
+  sprout: "#A9A3FF"
