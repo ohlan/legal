@@ -27,7 +27,7 @@
       </a>
       <nav class="nav" aria-label="{{ app.name }} policies">
         <a href="{{ page.root }}{{ page.app }}/privacy/"{% if page.nav == "privacy" %} aria-current="page"{% endif %}>Privacy</a>
-        <a href="{{ page.root }}{{ page.app }}/terms/"{% if page.nav == "terms" %} aria-current="page"{% endif %}>Terms</a>
+        {% unless app.terms == false %}<a href="{{ page.root }}{{ page.app }}/terms/"{% if page.nav == "terms" %} aria-current="page"{% endif %}>Terms</a>{% endunless %}
       </nav>
       {% else %}
       <a class="brand" href="{{ page.root }}">
@@ -89,7 +89,7 @@
       </a>
       <nav class="footer-links" aria-label="Footer">
         <a href="{{ page.root }}{{ page.app }}/privacy/">Privacy policy</a>
-        <a href="{{ page.root }}{{ page.app }}/terms/">Terms of service</a>
+        {% unless app.terms == false %}<a href="{{ page.root }}{{ page.app }}/terms/">Terms of service</a>{% endunless %}
         <a href="mailto:{{ app.contact }}">Contact</a>
         <a href="{{ page.root }}">All apps</a>
       </nav>

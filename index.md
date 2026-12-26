@@ -14,3 +14,11 @@ toc: false
 <a href="pista/terms/">Terms of service</a>
 </div>
 </div>
+<div class="app-card">
+<img src="assets/apps/wobblepur.svg" alt="" width="64" height="64">
+<h2>Wobblepur</h2>
+<p>A game for Android. What you do in it stays on your phone.</p>
+<div class="app-links">
+<a class="primary" href="wobblepur/privacy/">Privacy policy</a>
+</div>
+</div>

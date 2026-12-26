@@ -6,6 +6,7 @@ Each app has its own folder:
 | App | Privacy policy | Terms of service |
 |---|---|---|
 | Pista | [pista/privacy/](./pista/privacy/) | [pista/terms/](./pista/terms/) |
+| Wobblepur | [wobblepur/privacy/](./wobblepur/privacy/) | none (`terms: false` in `_data/apps.yml`) |
 
 ## Layout
 
